@@ -1,0 +1,226 @@
+/* Qorong'i tema — asosiy */
+:root{
+  --bg:#171310;
+  --card:#211b16;
+  --line:#372c23;
+  --text:#f6f0e9;
+  --muted:#bdaa99;
+  --accent:#f0b070;
+  --accent2:#f7d9a8;
+  --btn-text:#2a1b0d;
+  --tint:rgba(240,176,112,.12);
+  --tint-line:rgba(240,176,112,.28);
+  --focus:rgba(240,176,112,.15);
+  --shadow:0 24px 50px rgba(0,0,0,.45);
+  --err:#ff9c8a;
+}
+
+/* Yorug' tema */
+:root[data-theme="light"]{
+  --bg:#faf5ee;
+  --card:#fffbf5;
+  --line:#e7dbc9;
+  --text:#241a12;
+  --muted:#7c6a59;
+  --accent:#b0721f;
+  --accent2:#d19b45;
+  --btn-text:#fff8ee;
+  --tint:rgba(176,114,31,.10);
+  --tint-line:rgba(176,114,31,.26);
+  --focus:rgba(176,114,31,.18);
+  --shadow:0 18px 40px rgba(120,90,55,.18);
+  --err:#c0392b;
+}
+
+/* Diqqat: body ga rang uchun transition qo'ymang — rang var(--bg) orqali
+   kelgani uchun brauzer o'tishni qayta ishga tushirmaydi va fon eski
+   temada qotib qoladi. */
+
+/* Tema almashtirish tugmasi */
+.theme-toggle{
+  position:fixed;top:16px;right:16px;z-index:10;
+  width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:1px solid var(--line);
+  color:var(--text);font-size:19px;line-height:1;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+
+/* ---------- Umumiy seksiya sarlavhalari ---------- */
+section{margin:0 0 44px}
+.sec-head{margin:0 0 18px}
+.sec-head h2{
+  margin:0 0 4px;font-size:26px;letter-spacing:-.4px;
+}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- Hero ---------- */
+.hero{margin:0 0 40px}
+.badge{
+  display:inline-block;padding:6px 14px;border-radius:999px;
+  background:var(--tint);color:var(--accent);
+  border:1px solid var(--tint-line);
+  font-size:13px;font-weight:600;letter-spacing:.3px;
+}
+h1{
+  font-size:clamp(38px,9vw,62px);line-height:1.08;margin:20px 0 14px;
+  letter-spacing:-1px;
+}
+h1 span{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{color:var(--muted);font-size:18px;margin:0 0 28px;max-width:52ch}
+
+/* Rasm slot: rasm qo'yilmasa, shu gradient yostiq shakli ko'rinadi */
+.hero-media{
+  position:relative;overflow:hidden;
+  height:260px;border-radius:28px;margin:0 0 28px;
+  background:
+    radial-gradient(120% 90% at 30% 25%, #fffaf3 0%, #f2e7d9 45%, #dccab4 100%);
+  box-shadow:var(--shadow), inset 0 -14px 30px rgba(160,130,100,.32);
+}
+/* Yorug' temada krem gradient fonga qo'shilib ketmasin */
+:root[data-theme="light"] .hero-media{border:1px solid var(--line)}
+.hero-media img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 28px}
+.spec{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px 20px;
+}
+.spec b{display:block;font-size:26px;font-weight:700;letter-spacing:-.5px}
+.spec small{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+
+/* ---------- Oddiy quti (countdown, "nega") ---------- */
+.box{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:24px;margin:0 0 24px;
+}
+.box h2{margin:0 0 6px;font-size:20px}
+.box p{margin:0;color:var(--muted)}
+
+.count{display:flex;gap:10px;margin-top:18px}
+.cell{
+  flex:1;background:var(--tint);border:1px solid var(--tint-line);
+  border-radius:14px;padding:12px 8px;text-align:center;
+}
+.cell b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.cell small{color:var(--muted);font-size:12px}
+
+/* ---------- Kartochkalar (xizmatlar + loyihalar) ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:22px;
+}
+.card .ico{
+  display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;margin:0 0 14px;
+  background:var(--tint);border:1px solid var(--tint-line);
+  font-size:20px;line-height:1;
+}
+.card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.2px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* Loyiha kartochkasi — yuqorisida rangli chiziq va meta qatori */
+.card.project{position:relative;overflow:hidden;padding-top:26px}
+.card.project::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+.card.project .meta{
+  display:block;color:var(--accent);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.6px;margin:0 0 8px;
+}
+
+@media (max-width:560px){
+  .cards{grid-template-columns:1fr}
+}
+
+/* ---------- Ro'yxat ---------- */
+ul.why{list-style:none;padding:0;margin:0}
+ul.why li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.why li:last-child{border-bottom:0}
+ul.why li::before{
+  content:"";position:absolute;left:6px;top:19px;
+  width:8px;height:8px;border-radius:50%;background:var(--accent2);
+}
+
+/* ---------- Aloqa ---------- */
+.cta{
+  display:block;text-align:center;text-decoration:none;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:var(--btn-text);font-weight:700;font-size:18px;
+  padding:18px;border-radius:16px;margin:0 0 12px;
+}
+.cta.ghost{
+  background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600;
+}
+.note{
+  text-align:center;color:var(--muted);font-size:15px;margin:14px 0 0;
+}
+
+/* ---------- Buyurtma formasi ---------- */
+.order{
+  display:none;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:24px;margin:0 0 12px;
+}
+.order.open{display:block}
+.order h3{margin:0 0 4px;font-size:20px}
+.order .hint{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+.field{margin:0 0 16px}
+.field label{
+  display:block;margin:0 0 6px;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+}
+.field input{
+  width:100%;padding:14px 16px;border-radius:12px;
+  background:var(--bg);border:1px solid var(--line);
+  color:var(--text);font-size:17px;font-family:inherit;
+}
+.field input:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--focus);
+}
+.field input#tel{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.field .err{
+  display:none;margin:6px 0 0;color:var(--err);font-size:14px;
+}
+.field.invalid input{border-color:var(--err)}
+.field.invalid .err{display:block}
+
+.order button{
+  width:100%;border:0;cursor:pointer;font-family:inherit;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:var(--btn-text);font-weight:700;font-size:18px;
+  padding:18px;border-radius:16px;
+}
+.order .done{
+  display:none;background:var(--tint);
+  border:1px solid var(--tint-line);border-radius:14px;
+  padding:18px;margin:18px 0 0;
+}
+.order .done.show{display:block}
+.order .done b{display:block;margin:0 0 6px}
+.order .done p{margin:0;color:var(--muted);font-size:15px}
+.order .done .again{
+  width:auto;margin:14px 0 0;padding:10px 16px;font-size:15px;
+  background:transparent;border:1px solid var(--line);color:var(--text);
+}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:32px}

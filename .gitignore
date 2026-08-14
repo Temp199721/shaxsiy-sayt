@@ -1,0 +1,25 @@
+# Parol, token, API kalitlar — hech qachon GitHub'ga tushmasin
+.env
+.env.*
+*.key
+*.pem
+
+# macOS avtomatik yaratadigan keraksiz fayllar
+.DS_Store
+__MACOSX/
+._*
+
+# Muharrir fayllari
+.vscode/
+.idea/
+*.swp
+
+# Claude Code shaxsiy sozlamasi (launch.json qoladi, u loyihaga tegishli)
+.claude/settings.local.json
+
+# Saytga aloqasi yo'q fayllar
+Archive.zip
+sublimatsiya_biznes_reja.docx
+
+# Alohida git repo — ichkariga qo'shilsa repo sinadi
+hello-first-pr/

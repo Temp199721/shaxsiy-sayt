@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilton yostig'i — 19-avgust</title>
+<meta name="description" content="Hilton yostig'i: balandligi 18 sm, og'irligi 800 g. Zapusk 19-avgust.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" type="button"
+        aria-label="Temani almashtirish" title="Temani almashtirish">🌙</button>
+
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <span class="badge">Zapusk — 19-avgust</span>
+    <h1>Hilton yostig'i.<br><span>Tinch uyqu shu yerdan boshlanadi.</span></h1>
+    <p class="lead">Mehmonxona darajasidagi yostiq — zich, shaklini yo'qotmaydigan va bo'yinni to'g'ri holatda ushlab turadigan.</p>
+
+    <!-- Rasmni shu yerga qo'ying: img/hero.jpg -->
+    <div class="hero-media">
+      <img src="img/hero.jpg" alt="Hilton yostig'i">
+    </div>
+
+    <div class="specs">
+      <div class="spec"><small>Balandligi</small><b>18 sm</b></div>
+      <div class="spec"><small>Og'irligi</small><b>800 g</b></div>
+    </div>
+  </section>
+
+  <!-- ===== SOTUVGACHA QOLDI ===== -->
+  <div class="box">
+    <h2>Sotuvgacha qoldi</h2>
+    <p>19-avgust kuni rasman savdoga chiqadi.</p>
+    <div class="count" id="count">
+      <div class="cell"><b id="d">–</b><small>kun</small></div>
+      <div class="cell"><b id="h">–</b><small>soat</small></div>
+      <div class="cell"><b id="m">–</b><small>daqiqa</small></div>
+    </div>
+  </div>
+
+  <!-- ===== XIZMATLAR ===== -->
+  <section id="xizmatlar">
+    <div class="sec-head">
+      <h2>Xizmatlar</h2>
+      <p>Yostiq sotib olishdan tashqari nima qilaman.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ico">🚚</div>
+        <h3>Yetkazib berish</h3>
+        <p>Toshkent bo'ylab kuniga yetkazib beraman, viloyatlarga pochta orqali.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📦</div>
+        <h3>Ulgurji savdo</h3>
+        <p>Mehmonxona, hostel va do'konlar uchun katta hajmda maxsus narx.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🛡️</div>
+        <h3>Kafolat va almashtirish</h3>
+        <p>Mahsulot yoqmasa yoki nuqson chiqsa — muammosiz almashtiraman.</p>
+      </div>
+      <div class="card">
+        <div class="ico">💬</div>
+        <h3>Maslahat</h3>
+        <p>Uyqu holatingizga qarab qaysi balandlik to'g'ri kelishini aytaman.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOYIHALARIM ===== -->
+  <section id="loyihalar">
+    <div class="sec-head">
+      <h2>Loyihalarim</h2>
+      <p>Shu paytgacha bajarilgan yirik buyurtmalar.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card project">
+        <span class="meta">Mehmonxona · 2025</span>
+        <h3>Loyiha nomi</h3>
+        <p>Nechta yostiq yetkazilgani va qancha muddatda bajarilgani haqida bir jumla.</p>
+      </div>
+      <div class="card project">
+        <span class="meta">Hostel · 2025</span>
+        <h3>Loyiha nomi</h3>
+        <p>Nechta yostiq yetkazilgani va qancha muddatda bajarilgani haqida bir jumla.</p>
+      </div>
+      <div class="card project">
+        <span class="meta">Do'kon · 2026</span>
+        <h3>Loyiha nomi</h3>
+        <p>Nechta yostiq yetkazilgani va qancha muddatda bajarilgani haqida bir jumla.</p>
+      </div>
+      <div class="card project">
+        <span class="meta">Ofis · 2026</span>
+        <h3>Loyiha nomi</h3>
+        <p>Nechta yostiq yetkazilgani va qancha muddatda bajarilgani haqida bir jumla.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEGA AYNAN SHU YOSTIQ ===== -->
+  <div class="box">
+    <h2>Nega aynan shu yostiq?</h2>
+    <ul class="why">
+      <li>18 sm balandlik — yonboshlab yotadiganlar uchun ideal</li>
+      <li>800 g zichlik — yotgan joyida cho'kib ketmaydi</li>
+      <li>Ertalab bo'yin va yelka og'rimaydi</li>
+      <li>Shaklini uzoq saqlaydi, yuvishga chidamli</li>
+    </ul>
+  </div>
+
+  <!-- ===== ALOQA ===== -->
+  <button class="cta" id="orderBtn" type="button">Buyurtma berish</button>
+
+  <div class="order" id="order">
+    <h3>Buyurtma</h3>
+    <p class="hint">Ism va telefon raqamingizni qoldiring — o'zim bog'lanaman.</p>
+
+    <form id="orderForm" novalidate>
+      <div class="field" id="fName">
+        <label for="name">Ismingiz</label>
+        <input id="name" name="name" type="text" inputmode="text"
+               autocomplete="given-name" placeholder="Masalan: Akbar">
+        <p class="err">Ismingizni yozing (faqat harflar).</p>
+      </div>
+
+      <div class="field" id="fTel">
+        <label for="tel">Telefon raqamingiz</label>
+        <input id="tel" name="tel" type="tel" inputmode="numeric"
+               autocomplete="tel" placeholder="+998 __ ___ __ __">
+        <p class="err">Raqamni to'liq yozing: +998 va 9 ta raqam.</p>
+      </div>
+
+      <button type="submit">Yuborish</button>
+    </form>
+
+    <div class="done" id="orderDone">
+      <b>Rahmat! Ma'lumot tayyor.</b>
+      <p id="doneText"></p>
+      <button type="button" class="again" id="againBtn">Yana buyurtma berish</button>
+    </div>
+  </div>
+
+  <a class="cta ghost" href="tel:+998990478459">Qo'ng'iroq qilish</a>
+  <a class="cta ghost" href="https://t.me/+998990478459">Telegram orqali yozish</a>
+  <p class="note">Savolingiz bormi — yozing, javob beraman.</p>
+
+  <footer>
+    +998 99 047 84 59 · Har kuni 9:00–21:00
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
